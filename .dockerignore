@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+mlflow.db
+mlruns/
+model.joblib
+logs/
+reports/
+.venv/
+node_modules/
+frontend/node_modules/
+frontend/dist/

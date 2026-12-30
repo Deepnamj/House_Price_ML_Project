@@ -1,0 +1,20 @@
+name: Retrain
+on:
+  schedule:
+    - cron: "0 3 1 * *"   # 03:00 UTC on the 1st of each month
+  workflow_dispatch:       # or run it by hand
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python train.py     # fails if the model is below the quality gate
+      - run: pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: model.joblib
