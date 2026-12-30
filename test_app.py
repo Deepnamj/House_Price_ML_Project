@@ -10,7 +10,11 @@ HOUSE = {"Overall Qual": 7, "Gr Liv Area": 1710, "Year Built": 2003,
 def test_predict():
     r = client.post("/predict", json=HOUSE)
     assert r.status_code == 200
-    assert 50_000 < r.json()["predicted_price"] < 600_000
+    data = r.json()
+    assert 50_000 < data["predicted_price"] < 600_000
+    assert len(data["contributions"]) == len(HOUSE)
+    assert len(data["comparables"]) == 4
+    assert data["market"]["name"] == "CollgCr"
 
 
 def test_options():
