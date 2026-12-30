@@ -49,7 +49,8 @@ Tests: `7 passed` (`pytest -q`).
 
 ## Live demo & screenshot
 
-- **Live link:** _Add your Render URL here after deploying_
+- **Live app:** https://house-price-api-veau.onrender.com (API docs: https://house-price-api-veau.onrender.com/docs)
+  - Note: Hosted on Render's free tier, so the first request after inactivity may take ~50 seconds to wake up.
 - **Screenshot:** _Add a screenshot of the running web app here_
 
 ## Scope
